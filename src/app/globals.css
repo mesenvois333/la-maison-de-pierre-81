@@ -1,0 +1,421 @@
+@import "tailwindcss";
+
+:root {
+  /* Warm rustic palette, refined for a contemporary read */
+  --ivory:           #FBF7F1;
+  --ivory-soft:      #F5EFE5;
+  --paper:           #FFFFFF;
+  --linen:           #ECE3D2;
+  --linen-deep:      #D9CBB3;
+  --ink:             #1F1A16;
+  --ink-soft:        #4A3C32;
+  --muted:           #7A6B5C;
+  --muted-light:     #B0A18C;
+  --border:          #E5DBC7;
+  --border-soft:     #EFE7D7;
+  --hairline:        #2A201A0F;
+
+  --terracotta:      #B7553E;
+  --terracotta-deep: #8E3B26;
+  --terracotta-soft: #D98060;
+  --ochre:           #C8923B;
+  --ochre-light:     #E2B669;
+  --lavender:        #8B7DB0;
+  --lavender-soft:   #C5BAD7;
+  --olive:           #6B7547;
+  --olive-soft:      #9CA478;
+
+  --surface:        var(--ivory);
+  --surface-mute:   var(--ivory-soft);
+  --on-surface:     var(--ink);
+
+  /* Type — variable Fraunces does the editorial work; Manrope is the modern utility face */
+  --font-display: 'Fraunces', 'Cormorant Garamond', 'Times New Roman', serif;
+  --font-body:    'Manrope', 'Inter', system-ui, -apple-system, sans-serif;
+  --font-mono:    'JetBrains Mono', 'Menlo', monospace;
+}
+
+@theme inline {
+  --color-ivory: var(--ivory);
+  --color-ivory-soft: var(--ivory-soft);
+  --color-paper: var(--paper);
+  --color-linen: var(--linen);
+  --color-linen-deep: var(--linen-deep);
+  --color-ink: var(--ink);
+  --color-ink-soft: var(--ink-soft);
+  --color-muted: var(--muted);
+  --color-muted-light: var(--muted-light);
+  --color-border: var(--border);
+  --color-border-soft: var(--border-soft);
+  --color-terracotta: var(--terracotta);
+  --color-terracotta-deep: var(--terracotta-deep);
+  --color-terracotta-soft: var(--terracotta-soft);
+  --color-ochre: var(--ochre);
+  --color-ochre-light: var(--ochre-light);
+  --color-lavender: var(--lavender);
+  --color-lavender-soft: var(--lavender-soft);
+  --color-olive: var(--olive);
+  --color-olive-soft: var(--olive-soft);
+  --font-display: var(--font-display);
+  --font-body: var(--font-body);
+  --font-mono: var(--font-mono);
+}
+
+* { box-sizing: border-box; }
+html, body { padding: 0; margin: 0; }
+
+html {
+  scroll-behavior: smooth;
+  background: var(--ivory);
+  color: var(--ink);
+}
+
+body {
+  font-family: var(--font-body);
+  font-size: 16px;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+  background: var(--ivory);
+  color: var(--ink);
+  font-feature-settings: "ss01", "ss02";
+}
+
+::selection { background: var(--terracotta-soft); color: var(--ivory); }
+
+a { color: inherit; text-decoration: none; }
+
+h1, h2, h3, h4, h5 {
+  font-family: var(--font-display);
+  font-weight: 400;
+  letter-spacing: -0.018em;
+  color: var(--ink);
+  margin: 0;
+}
+
+p { margin: 0; }
+
+/* Editorial display — tighter, more confident, variable axis */
+.display-xl {
+  font-family: var(--font-display);
+  font-weight: 350;
+  font-size: clamp(3.5rem, 9.5vw, 8rem);
+  line-height: 0.94;
+  letter-spacing: -0.035em;
+  font-variation-settings: "opsz" 144, "SOFT" 30;
+}
+.display-lg {
+  font-family: var(--font-display);
+  font-weight: 350;
+  font-size: clamp(2.5rem, 6.2vw, 5rem);
+  line-height: 0.98;
+  letter-spacing: -0.028em;
+  font-variation-settings: "opsz" 144, "SOFT" 30;
+}
+.display-md {
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: clamp(1.6rem, 2.8vw, 2.1rem);
+  line-height: 1.14;
+  letter-spacing: -0.018em;
+}
+
+/* Italic accent — replaces the old cursive script with a confident contemporary italic */
+.accent {
+  font-family: var(--font-display);
+  font-style: italic;
+  font-weight: 300;
+  letter-spacing: -0.02em;
+}
+
+/* legacy alias so any leftover .script references keep rendering as the modern italic */
+.script {
+  font-family: var(--font-display);
+  font-style: italic;
+  font-weight: 300;
+  letter-spacing: -0.02em;
+}
+
+.eyebrow {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  color: var(--terracotta);
+  font-weight: 500;
+}
+
+.rule {
+  display: inline-block;
+  width: 2.5rem;
+  height: 1px;
+  background: currentColor;
+  vertical-align: middle;
+  margin: 0 0.75rem;
+}
+
+/* Modern button — pill geometry, body font, no all-caps shouting */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  padding: 0.85rem 1.5rem;
+  border: 1px solid var(--ink);
+  background: var(--ink);
+  color: var(--ivory);
+  font-family: var(--font-body);
+  font-size: 0.92rem;
+  font-weight: 500;
+  letter-spacing: -0.005em;
+  cursor: pointer;
+  transition: all 280ms cubic-bezier(0.2, 0.8, 0.2, 1);
+  border-radius: 999px;
+  white-space: nowrap;
+}
+.btn:hover {
+  background: var(--terracotta);
+  border-color: var(--terracotta);
+  transform: translateY(-1px);
+}
+.btn-outline {
+  background: transparent;
+  color: var(--ink);
+}
+.btn-outline:hover {
+  background: var(--ink);
+  color: var(--ivory);
+  border-color: var(--ink);
+}
+.btn-ghost {
+  background: transparent;
+  border-color: transparent;
+  color: var(--ink);
+  padding-left: 0.5rem;
+  padding-right: 0.5rem;
+}
+.btn-ghost:hover {
+  background: transparent;
+  color: var(--terracotta);
+  transform: translateX(2px);
+}
+
+.container-page {
+  width: 100%;
+  max-width: 1320px;
+  margin: 0 auto;
+  padding-left: clamp(1.25rem, 4vw, 3rem);
+  padding-right: clamp(1.25rem, 4vw, 3rem);
+}
+
+.divider {
+  border: 0;
+  border-top: 1px solid var(--border);
+}
+
+/* Hairline frame used to give cards/sections a crisp modern edge */
+.hairline {
+  border: 1px solid var(--hairline);
+}
+
+/* serif italics for inline accents */
+em.serif {
+  font-family: var(--font-display);
+  font-style: italic;
+  font-weight: 400;
+  color: var(--terracotta);
+}
+
+/* underline accent */
+.uline {
+  background-image: linear-gradient(currentColor, currentColor);
+  background-position: 0 100%;
+  background-size: 100% 1px;
+  background-repeat: no-repeat;
+  padding-bottom: 0.05em;
+}
+
+/* Scroll-driven reveal — subtle modern motion */
+@media (prefers-reduced-motion: no-preference) {
+  .reveal {
+    opacity: 0;
+    transform: translateY(28px);
+    animation: reveal-in linear both;
+    animation-timeline: view();
+    animation-range: entry 0% cover 30%;
+  }
+  @keyframes reveal-in {
+    to { opacity: 1; transform: translateY(0); }
+  }
+}
+
+/* Marquee ticker */
+.ticker {
+  display: flex;
+  gap: 3rem;
+  white-space: nowrap;
+  animation: ticker-slide 40s linear infinite;
+}
+@keyframes ticker-slide {
+  from { transform: translateX(0); }
+  to   { transform: translateX(-50%); }
+}
+
+/* Tag / pill label */
+.tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.3rem 0.7rem;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
+  letter-spacing: 0.06em;
+  color: var(--ink-soft);
+  background: rgba(255,255,255,0.5);
+  backdrop-filter: blur(6px);
+}
+.tag::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border-radius: 999px;
+  background: var(--terracotta);
+}
+
+/* Soft warm gradient for hero — replaces dotted decoration */
+.bg-warm-wash {
+  background:
+    radial-gradient(60% 80% at 80% 0%, rgba(226,182,105,0.18) 0%, transparent 60%),
+    radial-gradient(50% 60% at 0% 100%, rgba(217,128,96,0.14) 0%, transparent 60%),
+    var(--ivory);
+}
+.bg-ink-wash {
+  background:
+    radial-gradient(60% 80% at 90% 0%, rgba(226,182,105,0.10) 0%, transparent 60%),
+    var(--ink);
+}
+
+/* ━━━ Hero cinematic motion ━━━ */
+.hero-kenburns {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  z-index: 0;
+}
+.hero-kenburns > * {
+  will-change: transform;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .hero-kenburns > * {
+    animation: kenburns 22s ease-in-out infinite alternate;
+  }
+}
+@keyframes kenburns {
+  0%   { transform: scale(1.04) translate3d(0, 0, 0); }
+  100% { transform: scale(1.14) translate3d(-1.5%, -1.5%, 0); }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .hero-content > * {
+    opacity: 0;
+    transform: translateY(18px);
+    animation: hero-rise 900ms cubic-bezier(0.2, 0.8, 0.2, 1) forwards;
+  }
+  .hero-content > *:nth-child(1) { animation-delay: 80ms; }
+  .hero-content > *:nth-child(2) { animation-delay: 220ms; }
+  .hero-content > *:nth-child(3) { animation-delay: 360ms; }
+  .hero-content > *:nth-child(4) { animation-delay: 500ms; }
+  .hero-content > *:nth-child(5) { animation-delay: 640ms; }
+}
+@keyframes hero-rise {
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .hero-monogram {
+    animation: monogram-float 6s ease-in-out infinite alternate;
+  }
+}
+@keyframes monogram-float {
+  from { transform: translateY(0); }
+  to   { transform: translateY(-6px); }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .hero-scroll-cue {
+    animation: scroll-cue-fade 2.4s ease-in-out infinite alternate;
+  }
+}
+@keyframes scroll-cue-fade {
+  from { opacity: 0.6; transform: translate(-50%, 0); }
+  to   { opacity: 1;   transform: translate(-50%, 6px); }
+}
+
+/* Decorative serif accent for hero title — drops a gold hairline under the kicker */
+.hero-title .accent {
+  position: relative;
+}
+.hero-title .accent::after {
+  content: "";
+  display: block;
+  width: 64px;
+  height: 1px;
+  margin: 0.5rem auto 0;
+  background: linear-gradient(90deg, transparent 0%, var(--ochre-light) 50%, transparent 100%);
+}
+
+/* Skip link — screen reader & keyboard accessibility (visually hidden inline; revealed on focus) */
+.skip-link:focus {
+  position: fixed !important;
+  top: 0 !important;
+  left: 0 !important;
+  width: auto !important;
+  height: auto !important;
+  clip: auto !important;
+  margin: 0 !important;
+  padding: 0.75rem 1.25rem !important;
+  background: var(--ink);
+  color: var(--ivory);
+  border-radius: 0 0 8px 0;
+  z-index: 100;
+  font-family: var(--font-body);
+  font-weight: 500;
+  font-size: 0.9rem;
+  outline: 2px solid var(--ochre);
+  outline-offset: 2px;
+}
+
+/* Mobile sticky call/quote bar — hidden on desktop */
+.mobile-call-bar {
+  display: flex;
+}
+@media (min-width: 768px) {
+  .mobile-call-bar {
+    display: none !important;
+  }
+}
+/* Footer breathing room so the bar never sits over content on mobile */
+@media (max-width: 767px) {
+  body {
+    padding-bottom: calc(72px + env(safe-area-inset-bottom, 0px));
+  }
+}
+
+/* Clickable "Nos espaces" cards — gold hover affordance */
+.group:hover .space-cue-arrow {
+  transform: translateX(4px);
+}
+.space-cue-arrow {
+  display: inline-block;
+  transition: transform 280ms cubic-bezier(0.2,0.8,0.2,1);
+}
+a.group:hover {
+  box-shadow: 0 14px 36px rgba(20,15,10,0.18) !important;
+  transform: translateY(-2px);
+}
+a.group:focus-visible {
+  outline: 2px solid var(--ochre);
+  outline-offset: 3px;
+}
